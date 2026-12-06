@@ -4,13 +4,22 @@ import { Experience } from "./components/Experience/Experience";
 import { Growth } from "./components/Growth/Growth";
 import { Hero } from "./components/Hero/Hero";
 import { Nav } from "./components/Nav/Nav";
+import { ProjectStack } from "./components/Projects/ProjectStack";
 import { Section } from "./components/Section/Section";
 import { SECTION_IDS } from "./constants/sectionIds";
 import { siteContent } from "./data/content";
 import { findNavLabel } from "./utils/nav";
 
-const { navItems, profile, experiences, growth, contactLinks, copyright } =
-  siteContent;
+const {
+  navItems,
+  profile,
+  experiences,
+  projects,
+  projectCardLabels,
+  growth,
+  contactLinks,
+  copyright,
+} = siteContent;
 
 // 섹션 라벨은 메뉴 이름과 같은 문구를 쓴다. 메뉴에서 빠지면 빈 라벨이 되고 App 테스트가 잡는다
 const { label: experienceLabel } = findNavLabel({
@@ -42,9 +51,8 @@ function App() {
           <Experience experiences={experiences} />
         </Section>
 
-        {/* 개인 프로젝트 카드는 3단계에서 채운다 */}
         <Section id={SECTION_IDS.projects} label={projectsLabel}>
-          {null}
+          <ProjectStack projects={projects} labels={projectCardLabels} />
         </Section>
 
         <Section id={SECTION_IDS.growth} label={growthLabel}>

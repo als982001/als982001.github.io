@@ -1,0 +1,67 @@
+/* 기본(모바일·터치·좁은 화면): 세로로 쌓고 두 카드 모두 선명하게 */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardWrapper {
+  border-radius: 16px;
+}
+
+.cardWrapper:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 마우스를 쓰는 넓은 화면에서만 카드를 겹친다 (값 기준: projects-stack-v2 시안) */
+@media (min-width: 880px) and (hover: hover) and (pointer: fine) {
+  /* 두 카드를 같은 격자 칸에 겹쳐서, 무대 높이가 더 큰 카드의 내용 높이에 자동으로 맞춰지게 한다 */
+  .stage {
+    display: grid;
+    grid-template-columns: max-content;
+    gap: 0;
+    padding-bottom: 32px;
+  }
+
+  .cardWrapper {
+    grid-area: 1 / 1;
+    width: 480px;
+    cursor: pointer;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.45s,
+      opacity 0.45s,
+      box-shadow 0.45s;
+  }
+
+  /* 가로 위치는 카드마다 고정. data-pos로는 위치를 바꾸지 않아야 마우스 아래로 다른 카드가 들어와 깜빡이지 않는다 */
+  .cardWrapper[data-id="clash"] {
+    margin-left: 0;
+  }
+
+  .cardWrapper[data-id="voca"] {
+    margin-left: 260px;
+  }
+
+  .cardWrapper[data-pos="front"] {
+    z-index: 2;
+    transform: translateY(0) rotate(-1.5deg);
+    filter: none;
+    opacity: 1;
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.16);
+  }
+
+  .cardWrapper[data-pos="back"] {
+    z-index: 1;
+    transform: translateY(24px) rotate(2.5deg) scale(0.94);
+    filter: blur(3px);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardWrapper {
+    transition: none;
+  }
+}
