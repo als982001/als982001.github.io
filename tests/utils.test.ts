@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { SECTION_IDS } from "../src/constants/sectionIds";
 import { getExternalLinkProps } from "../src/utils/link";
+import { findNavLabel } from "../src/utils/nav";
 import { findPhoneNumbers } from "../src/utils/privacy";
 
 describe("findPhoneNumbers", () => {
@@ -38,5 +40,25 @@ describe("getExternalLinkProps", () => {
     const { linkProps } = getExternalLinkProps({ isExternal: false });
 
     expect(linkProps).toEqual({});
+  });
+});
+
+describe("findNavLabel", () => {
+  test("메뉴 항목에서 섹션 라벨을 찾는다", () => {
+    const { label } = findNavLabel({
+      items: [{ label: "경력", targetId: SECTION_IDS.experience }],
+      targetId: SECTION_IDS.experience,
+    });
+
+    expect(label).toBe("경력");
+  });
+
+  test("메뉴 항목에 없는 섹션이면 빈 문자열을 돌려준다", () => {
+    const { label } = findNavLabel({
+      items: [],
+      targetId: SECTION_IDS.growth,
+    });
+
+    expect(label).toBe("");
   });
 });
