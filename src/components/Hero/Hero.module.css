@@ -1,0 +1,129 @@
+.hero {
+  padding: calc(var(--nav-height) + 72px) 0 72px;
+}
+
+.role {
+  margin-bottom: 12px;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.headline {
+  margin-bottom: 16px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.intro {
+  max-width: 600px;
+  margin-bottom: 28px;
+  color: var(--color-text-sub);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.links,
+.documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkButton,
+.documentButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.linkButton {
+  border: 1px solid #ddd;
+  color: var(--color-text);
+}
+
+.linkButton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.documentButton {
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.documentButton:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.linkButton:focus-visible,
+.documentButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* 기술 이름 중간에서 줄이 바뀌지 않게 항목 단위로만 줄바꿈한다 */
+.skill {
+  white-space: nowrap;
+}
+
+/* 구분점은 앞 항목 뒤에 붙여서 줄이 바뀌어도 줄 맨 앞에 오지 않게 한다 */
+.skill:not(:last-child)::after {
+  padding: 0 6px;
+  content: "·";
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: calc(var(--nav-height) + 40px) 0 48px;
+  }
+
+  .headline {
+    font-size: 26px;
+  }
+
+  .intro {
+    font-size: 15px;
+  }
+
+  /* PDF 버튼 두 개는 한 줄을 반씩 나눠 가로를 꽉 채운다 */
+  .documents {
+    width: 100%;
+  }
+
+  .documents li {
+    flex: 1 1 0;
+  }
+
+  .documentButton {
+    width: 100%;
+  }
+}
