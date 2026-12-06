@@ -17,7 +17,7 @@
 - 연락 수단: 이메일 `alsals982001@gmail.com`(mailto), GitHub `https://github.com/als982001`, LinkedIn `https://www.linkedin.com/in/jaeminju`, velog `https://velog.io/@jaeminals/posts`
 - 한국어만. 연차는 "3년째" 같은 표현 금지, "2023년부터"처럼 시작 시점으로
 - 톤 A: 배경 `#ffffff`, 포인트 `#2563eb`, 본문 `#111`, 보조 `#555`, 흐림 `#888`, 구분선 `#eee`. 폰트 Pretendard(CDN), 대체 시스템 폰트
-- 모바일 기준: 768px 미만. 겹친 카드는 `(min-width: 768px) and (hover: hover) and (pointer: fine)`에서만
+- 모바일 기준: 768px 미만. 겹친 카드는 `(min-width: 880px) and (hover: hover) and (pointer: fine)`에서만 (768~879px 창은 세로 목록. 카드 폭 480px + 오프셋 260px + 회전이 768px 창 안쪽 폭을 넘어 가로 스크롤이 생겨서 2026-12-06 사용자 결정으로 변경)
 - Vite `base`는 `/`
 - 사용자 코드 컨벤션 (`~/.claude/CODE_CONVENTIONS.md`): interface 이름 `I` 접두사, 논리 단위 사이 빈 줄, 구조 분해 할당, 공용 함수는 JSDoc(`@param`, `@return`) + **매개변수는 하나여도 객체**, 일반 함수의 return은 객체로 감싸기. **단 React 컴포넌트는 JSX를 반환해야 하므로 이 규칙의 예외** (팀 리드 해석)
 - 외부 링크는 `target="_blank" rel="noopener noreferrer"`
@@ -347,7 +347,7 @@
   - front: `translateY(0) rotate(-1.5deg)`, z-index 2, 블러 없음, 파란 그림자
   - back: `translateY(24px) rotate(2.5deg) scale(.94)`, z-index 1, `blur(3px)`, `opacity .75`
   - 전환 `.45s cubic-bezier(.2,.8,.2,1)`, `:focus-visible` 파란 테두리
-  - 이 모든 겹침 스타일은 `@media (min-width: 768px) and (hover: hover) and (pointer: fine)` 안에만. 밖에서는 세로로 쌓고 블러·회전 없음
+  - 이 모든 겹침 스타일은 `@media (min-width: 880px) and (hover: hover) and (pointer: fine)` 안에만. 밖에서는 세로로 쌓고 블러·회전 없음 (768px에서 880px로 변경, 전역 제약 참고)
 - [ ] **Step 4: 통과 확인** → PASS
 - [ ] **Step 5: 커밋 (사용자 "커밋해줘" 후).** `feat: 프로젝트 겹친 카드 효과 추가`
 
@@ -356,6 +356,7 @@
 - [ ] 데스크톱 폭 마우스 환경: 뒤 카드 hover 시 앞으로 오고 깜빡이지 않음
 - [ ] 키보드 Tab만으로 두 카드 모두 앞으로 가져올 수 있음
 - [ ] 375px 모바일: 세로 두 장, 둘 다 선명
+- [ ] 경계 폭(마우스): 800·879px은 세로 목록, 880px은 겹침. 앞/뒤 두 상태 모두 가로 넘침 없음 (`scrollWidth` ≤ `clientWidth`)
 - [ ] 1024px 터치 에뮬레이션(태블릿 가로): 세로 목록, 블러 없음 ← **리뷰 집중 1번**
 - [ ] `prefers-reduced-motion: reduce` 에뮬레이션: 전환 없이 즉시 바뀜
 - 결과는 스크린샷과 함께 리뷰 보고에 첨부
