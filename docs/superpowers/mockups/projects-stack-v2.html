@@ -1,0 +1,256 @@
+<h2>개인 프로젝트: 겹친 카드 시안</h2>
+<p class="subtitle">
+  뒤에 있는 카드에 마우스를 올려봐. 앞으로 나오면서 블러가 풀려. 키보드 Tab으로
+  이동해도 똑같이 동작해.
+</p>
+
+<style>
+  .pj-wrap {
+    background: #fff;
+    color: #111;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 32px 36px 48px;
+    font-family: -apple-system, "Pretendard", sans-serif;
+  }
+  .pj-label {
+    font-size: 12px;
+    color: #2563eb;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .pj-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+  .pj-stage {
+    position: relative;
+    height: 330px;
+    max-width: 760px;
+  }
+  .pj-card {
+    position: absolute;
+    top: 0;
+    width: 480px;
+    height: 300px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    outline: none;
+    cursor: pointer;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.45s,
+      opacity 0.45s,
+      box-shadow 0.45s;
+  }
+  .pj-card[data-pos="front"] {
+    transform: translateY(0) rotate(-1.5deg);
+    z-index: 2;
+    filter: none;
+    opacity: 1;
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.16);
+  }
+  .pj-card[data-pos="back"] {
+    transform: translateY(24px) rotate(2.5deg) scale(0.94);
+    z-index: 1;
+    filter: blur(3px);
+    opacity: 0.75;
+  }
+  .pj-card[data-id="clash"] { left: 0; }
+  .pj-card[data-id="voca"] { left: 260px; }
+  .pj-card:focus-visible {
+    box-shadow: 0 0 0 3px #2563eb;
+  }
+  .pj-shot {
+    height: 96px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 600;
+  }
+  .pj-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pj-row {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.7;
+  }
+  .pj-row b {
+    color: #111;
+    display: inline-block;
+    width: 52px;
+  }
+  .pj-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #888;
+  }
+  .pj-foot a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .pj-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* 모바일 대체안 미리보기 */
+  .pj-mobile {
+    width: 240px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 16px;
+    background: #fff;
+    font-family: -apple-system, "Pretendard", sans-serif;
+    color: #111;
+  }
+  .pj-mobile .m-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pj-card {
+      transition: none;
+    }
+  }
+</style>
+
+<div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap">
+  <div class="pj-wrap" style="flex: 1 1 620px">
+    <div class="pj-label">③ 개인 프로젝트</div>
+    <div class="pj-title">직접 만들고 끝까지 다듬은 것들</div>
+
+    <div class="pj-stage" id="pjStage">
+      <div class="pj-card" tabindex="0" data-pos="front" data-id="clash">
+        <div
+          class="pj-shot"
+          style="background: linear-gradient(135deg, #2563eb, #7c3aed)"
+        >
+          Code Clash 스크린샷
+        </div>
+        <div class="pj-name">Code Clash</div>
+        <div class="pj-row"><b>문제</b>알고리즘을 혼자 풀면 금방 지루해짐</div>
+        <div class="pj-row">
+          <b>만든 것</b>실시간 1:1 코딩 대전, 서버 채점, AI 코드 리뷰
+        </div>
+        <div class="pj-row">
+          <b>배운 것</b>DB 권한 설계, AI 제안을 실제 코드와 대조해 검증
+        </div>
+        <div class="pj-foot">
+          <span>Next.js · Supabase · Gemini</span><a href="#">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="pj-card" tabindex="0" data-pos="back" data-id="voca">
+        <div
+          class="pj-shot"
+          style="background: linear-gradient(135deg, #0ea5e9, #22c55e)"
+        >
+          Snap Voca 스크린샷
+        </div>
+        <div class="pj-name">Snap Voca</div>
+        <div class="pj-row">
+          <b>문제</b>원서 속 모르는 단어를 정리하기 번거로움
+        </div>
+        <div class="pj-row">
+          <b>만든 것</b>사진·PDF에서 단어 추출, 원문 위치에 표시
+        </div>
+        <div class="pj-row">
+          <b>배운 것</b>PDF 렌더링 타이밍, 서버 상태 관리
+        </div>
+        <div class="pj-foot">
+          <span>React · Supabase · Gemini</span><a href="#">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pj-note">
+      처음엔 Code Clash가 앞에 선명하게 보이고, Snap Voca는 뒤에서 살짝 비쳐
+      보여. 마우스를 떼도 마지막으로 본 카드가 앞에 남아.
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size: 12px; color: #888; margin-bottom: 8px">
+      모바일 (효과 없음, 세로로 쌓기)
+    </div>
+    <div class="pj-mobile">
+      <div
+        style="
+          font-size: 10px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 8px;
+        "
+      >
+        개인 프로젝트
+      </div>
+      <div class="m-card">
+        <div
+          style="
+            height: 50px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            margin-bottom: 8px;
+          "
+        ></div>
+        <b style="font-size: 13px">Code Clash</b>
+        <div style="font-size: 10px; color: #555; margin-top: 4px">
+          문제 / 만든 것 / 배운 것
+        </div>
+      </div>
+      <div class="m-card">
+        <div
+          style="
+            height: 50px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0ea5e9, #22c55e);
+            margin-bottom: 8px;
+          "
+        ></div>
+        <b style="font-size: 13px">Snap Voca</b>
+        <div style="font-size: 10px; color: #555; margin-top: 4px">
+          문제 / 만든 것 / 배운 것
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var cards = document.querySelectorAll("#pjStage .pj-card");
+    function bringFront(target) {
+      cards.forEach(function (c) {
+        c.setAttribute("data-pos", c === target ? "front" : "back");
+      });
+    }
+    cards.forEach(function (c) {
+      c.addEventListener("mouseenter", function () {
+        bringFront(c);
+      });
+      c.addEventListener("focus", function () {
+        bringFront(c);
+      });
+    });
+  })();
+</script>

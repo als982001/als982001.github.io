@@ -1,0 +1,457 @@
+<h2>A 스타일로 그린 전체 페이지 구성</h2>
+<p class="subtitle">
+  위에서 아래로 스크롤하는 한 페이지야. 왼쪽은 데스크톱, 오른쪽은 모바일. 문구는
+  아직 초안이야.
+</p>
+
+<div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap">
+  <!-- Desktop -->
+  <div
+    style="
+      flex: 1 1 560px;
+      min-width: 520px;
+      background: #fff;
+      color: #111;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: -apple-system, &quot;Pretendard&quot;, sans-serif;
+    "
+  >
+    <div
+      style="
+        font-size: 11px;
+        color: #888;
+        background: #f4f4f5;
+        padding: 6px 12px;
+        border-bottom: 1px solid #e5e5e5;
+      "
+    >
+      데스크톱
+    </div>
+
+    <!-- nav -->
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 28px;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 12px;
+      "
+    >
+      <b>주재민</b>
+      <span style="color: #555">소개 · 경력 · 프로젝트 · 성장 · 연락</span>
+    </div>
+
+    <!-- 1 hero -->
+    <div style="padding: 36px 28px 28px">
+      <div
+        style="
+          font-size: 11px;
+          color: #2563eb;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          margin-bottom: 8px;
+        "
+      >
+        ① 소개 · FRONTEND DEVELOPER
+      </div>
+      <div
+        style="
+          font-size: 24px;
+          font-weight: 700;
+          line-height: 1.35;
+          margin-bottom: 10px;
+        "
+      >
+        복잡한 업무 규칙을 정확한 화면으로 옮기는 주재민입니다.
+      </div>
+      <div
+        style="
+          font-size: 13px;
+          color: #555;
+          line-height: 1.7;
+          max-width: 520px;
+          margin-bottom: 14px;
+        "
+      >
+        B2B HR SaaS에서 평가·급여·연말정산 기능을 만들고 있어요. 입력 검증과
+        데이터 흐름을 꼼꼼히 설계하는 일에 강하고, 요즘은 DB·백엔드로 영역을
+        넓히는 중이에요.
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <span
+          style="
+            font-size: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 4px 9px;
+          "
+          >GitHub</span
+        >
+        <span
+          style="
+            font-size: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 4px 9px;
+          "
+          >LinkedIn</span
+        >
+        <span
+          style="
+            font-size: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 4px 9px;
+          "
+          >velog</span
+        >
+        <span
+          style="
+            font-size: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 4px 9px;
+          "
+          >이메일</span
+        >
+        <span
+          style="
+            font-size: 11px;
+            background: #2563eb;
+            color: #fff;
+            border-radius: 6px;
+            padding: 4px 9px;
+          "
+          >포트폴리오 PDF</span
+        >
+      </div>
+      <div style="font-size: 11px; color: #888; margin-top: 12px">
+        React · TypeScript · Next.js · TanStack Query · Redux Toolkit · Supabase
+      </div>
+    </div>
+
+    <!-- 2 experience -->
+    <div style="padding: 24px 28px; border-top: 1px solid #f0f0f0">
+      <div
+        style="
+          font-size: 11px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 10px;
+        "
+      >
+        ② 경력
+      </div>
+      <div
+        style="display: flex; justify-content: space-between; font-size: 14px"
+      >
+        <b>휴먼컨설팅그룹 · Frontend Developer</b
+        ><span style="color: #888; font-size: 12px">2023.10 – 현재</span>
+      </div>
+      <div style="font-size: 12px; color: #666; margin: 2px 0 8px">
+        B2B HR SaaS '탈렌엑스' 성과·평가 / 급여·원천세·연말정산
+      </div>
+      <div style="font-size: 12px; color: #333; line-height: 1.8">
+        · 평가 항목 하나에 여러 평가 방식을 조합하도록 구조 확장<br />
+        · 원천세 엑셀 일괄 업로드에 오류 차단·확인 흐름 설계<br />
+        · 연말정산 공제자료 화면을 처음부터 신규 구축
+      </div>
+    </div>
+
+    <!-- 3 projects -->
+    <div style="padding: 24px 28px; border-top: 1px solid #f0f0f0">
+      <div
+        style="
+          font-size: 11px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 10px;
+        "
+      >
+        ③ 개인 프로젝트
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+        <div style="border: 1px solid #eee; border-radius: 10px; padding: 14px">
+          <div
+            style="
+              height: 70px;
+              background: #f4f4f5;
+              border-radius: 6px;
+              margin-bottom: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 10px;
+              color: #999;
+            "
+          >
+            스크린샷
+          </div>
+          <b style="font-size: 14px">Code Clash</b>
+          <div
+            style="
+              font-size: 11px;
+              color: #555;
+              line-height: 1.6;
+              margin: 4px 0;
+            "
+          >
+            <b>문제</b> 알고리즘을 혼자 풀면 지루함<br /><b>만든 것</b> 실시간
+            1:1 대전, 서버 채점, AI 코드 리뷰<br /><b>배운 것</b> DB 권한 설계,
+            AI 제안 검증
+          </div>
+          <div style="font-size: 10px; color: #888">
+            Next.js · Supabase · Gemini
+          </div>
+          <div style="font-size: 11px; color: #2563eb; margin-top: 6px">
+            GitHub →
+          </div>
+        </div>
+        <div style="border: 1px solid #eee; border-radius: 10px; padding: 14px">
+          <div
+            style="
+              height: 70px;
+              background: #f4f4f5;
+              border-radius: 6px;
+              margin-bottom: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 10px;
+              color: #999;
+            "
+          >
+            스크린샷
+          </div>
+          <b style="font-size: 14px">Snap Voca</b>
+          <div
+            style="
+              font-size: 11px;
+              color: #555;
+              line-height: 1.6;
+              margin: 4px 0;
+            "
+          >
+            <b>문제</b> 원서 속 모르는 단어 정리가 번거로움<br /><b>만든 것</b>
+            사진·PDF에서 단어 추출, 위치 표시<br /><b>배운 것</b> PDF 렌더링
+            타이밍, 서버 상태 관리
+          </div>
+          <div style="font-size: 10px; color: #888">
+            React · Supabase · Gemini
+          </div>
+          <div style="font-size: 11px; color: #2563eb; margin-top: 6px">
+            GitHub →
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 growth -->
+    <div style="padding: 24px 28px; border-top: 1px solid #f0f0f0">
+      <div
+        style="
+          font-size: 11px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 10px;
+        "
+      >
+        ④ 넓혀가는 중
+      </div>
+      <div style="font-size: 12px; color: #333; line-height: 1.8">
+        <b>DB·백엔드 학습 기록</b> SQLite → MySQL → PostgreSQL → Redis, velog
+        시리즈 15편<br />
+        <b>AI와 일하는 방식</b> Claude Code로 설계·구현·리뷰하고, 제안은 실제
+        코드·DB와 대조해 검증
+      </div>
+    </div>
+
+    <!-- 5 contact -->
+    <div
+      style="
+        padding: 20px 28px;
+        border-top: 1px solid #f0f0f0;
+        background: #fafafa;
+        font-size: 12px;
+        color: #555;
+      "
+    >
+      <span style="font-size: 11px; color: #2563eb; font-weight: 600"
+        >⑤ 연락</span
+      >&nbsp;&nbsp; 이메일 · GitHub · LinkedIn · velog
+    </div>
+  </div>
+
+  <!-- Mobile -->
+  <div
+    style="
+      flex: 0 0 220px;
+      background: #fff;
+      color: #111;
+      border: 1px solid #ddd;
+      border-radius: 22px;
+      overflow: hidden;
+      font-family: -apple-system, &quot;Pretendard&quot;, sans-serif;
+    "
+  >
+    <div
+      style="
+        font-size: 11px;
+        color: #888;
+        background: #f4f4f5;
+        padding: 6px 12px;
+        border-bottom: 1px solid #e5e5e5;
+      "
+    >
+      모바일
+    </div>
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 11px;
+      "
+    >
+      <b>주재민</b><span>☰</span>
+    </div>
+    <div style="padding: 18px 14px">
+      <div
+        style="
+          font-size: 10px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 6px;
+        "
+      >
+        FRONTEND DEVELOPER
+      </div>
+      <div
+        style="
+          font-size: 16px;
+          font-weight: 700;
+          line-height: 1.35;
+          margin-bottom: 8px;
+        "
+      >
+        복잡한 업무 규칙을 정확한 화면으로 옮기는 주재민입니다.
+      </div>
+      <div
+        style="
+          font-size: 10px;
+          color: #555;
+          line-height: 1.6;
+          margin-bottom: 10px;
+        "
+      >
+        B2B HR SaaS에서 평가·급여·연말정산 기능을 만들고 있어요…
+      </div>
+      <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px">
+        <span
+          style="
+            font-size: 9px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 3px 6px;
+          "
+          >GitHub</span
+        >
+        <span
+          style="
+            font-size: 9px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 3px 6px;
+          "
+          >LinkedIn</span
+        >
+        <span
+          style="
+            font-size: 9px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 3px 6px;
+          "
+          >velog</span
+        >
+      </div>
+      <div
+        style="
+          font-size: 9px;
+          background: #2563eb;
+          color: #fff;
+          border-radius: 5px;
+          padding: 6px;
+          text-align: center;
+        "
+      >
+        포트폴리오 PDF
+      </div>
+    </div>
+    <div style="padding: 14px; border-top: 1px solid #f0f0f0">
+      <div
+        style="
+          font-size: 10px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 6px;
+        "
+      >
+        경력
+      </div>
+      <div style="font-size: 11px"><b>휴먼컨설팅그룹</b></div>
+      <div style="font-size: 9px; color: #888">2023.10 – 현재</div>
+    </div>
+    <div style="padding: 14px; border-top: 1px solid #f0f0f0">
+      <div
+        style="
+          font-size: 10px;
+          color: #2563eb;
+          font-weight: 600;
+          margin-bottom: 6px;
+        "
+      >
+        개인 프로젝트
+      </div>
+      <div
+        style="
+          border: 1px solid #eee;
+          border-radius: 8px;
+          padding: 8px;
+          margin-bottom: 6px;
+          font-size: 11px;
+        "
+      >
+        <b>Code Clash</b>
+      </div>
+      <div
+        style="
+          border: 1px solid #eee;
+          border-radius: 8px;
+          padding: 8px;
+          font-size: 11px;
+        "
+      >
+        <b>Snap Voca</b>
+      </div>
+      <div style="font-size: 9px; color: #888; margin-top: 6px">
+        카드가 세로로 한 줄씩 쌓임
+      </div>
+    </div>
+    <div
+      style="
+        padding: 14px;
+        border-top: 1px solid #f0f0f0;
+        font-size: 9px;
+        color: #888;
+      "
+    >
+      넓혀가는 중 · 연락 …
+    </div>
+  </div>
+</div>
