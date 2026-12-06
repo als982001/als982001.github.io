@@ -104,6 +104,15 @@ export const siteContent: ISiteContent = {
     },
   ],
 
+  projectCardLabels: {
+    problem: "문제",
+    built: "만든 것",
+    learned: "배운 것",
+    demo: "직접 써보기",
+    github: "GitHub",
+    imagePlaceholder: "스크린샷 준비 중",
+  },
+
   growth: [
     {
       title: "DB·백엔드 학습 기록",

@@ -48,6 +48,15 @@ export interface IProject {
   githubUrl: string;
 }
 
+export interface IProjectCardLabels {
+  problem: string;
+  built: string;
+  learned: string;
+  demo: string;
+  github: string;
+  imagePlaceholder: string;
+}
+
 export interface IGrowthItem {
   title: string;
   description: string;
@@ -59,6 +68,7 @@ export interface ISiteContent {
   profile: IProfile;
   experiences: IExperience[];
   projects: IProject[];
+  projectCardLabels: IProjectCardLabels;
   growth: IGrowthItem[];
   contactLinks: ILink[];
   copyright: string;
