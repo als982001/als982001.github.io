@@ -1,0 +1,125 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--content-max-width);
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+}
+
+.menuLink {
+  color: var(--color-text-sub);
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.menuLink:hover {
+  color: var(--color-accent);
+}
+
+.name:focus-visible,
+.menuLink:focus-visible,
+.menuButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    padding: 0 20px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* 햄버거 아이콘: 가운데 막대 + 위아래 가상 요소 */
+  .menuIcon,
+  .menuIcon::before,
+  .menuIcon::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-text);
+  }
+
+  .menuIcon {
+    position: relative;
+  }
+
+  .menuIcon::before,
+  .menuIcon::after {
+    position: absolute;
+    left: 0;
+    content: "";
+  }
+
+  .menuIcon::before {
+    top: -6px;
+  }
+
+  .menuIcon::after {
+    top: 6px;
+  }
+
+  .menu {
+    position: absolute;
+    top: var(--nav-height);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .menu[data-open="true"] {
+    display: flex;
+  }
+
+  .menuLink {
+    display: block;
+    padding: 12px 0;
+    font-size: 16px;
+    color: var(--color-text);
+  }
+}

@@ -22,6 +22,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -78,4 +79,9 @@ button {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* 고정 내비게이션에 섹션 시작 부분이 가려지지 않게 한다 */
+section[id] {
+  scroll-margin-top: var(--nav-height);
 }
